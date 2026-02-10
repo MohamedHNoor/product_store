@@ -1,8 +1,8 @@
-import mongoos from "mongoose";
+import mongoose from "mongoose";
 
 export async function ConnectDB() {
   try {
-    await mongoos.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URI);
     console.log("Connected to MongoDB");
   } catch (error) {
     console.log("Error connecting to mongoDB", error);
