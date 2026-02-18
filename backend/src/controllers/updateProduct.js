@@ -24,7 +24,7 @@ async function updateProduct(req, res) {
     res.status(200).json({ success: true, data: updateProduct });
   } catch (error) {
     console.error("Error in updateProduct controller", error);
-    res.status(500).json({ success: true, message: "server error" });
+    res.status(500).json({ success: false, message: "server error" });
   }
 }
 
