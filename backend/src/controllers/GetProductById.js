@@ -1,12 +1,18 @@
 import Product from "../models/product.model.js";
+import mongoose from "mongoose";
 
 async function GetProductById(req, res) {
-  try {
-    const product = await Product.findById(req.params.id);
+  const { id } = req.params;
 
-    if (!product) {
-      res.status(404).json({ success: false, message: "Product not found" });
-    }
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res
+      .status(404)
+      .json({ status: false, message: "Invalid product Id" });
+  }
+
+  try {
+    const product = await Product.findById(id);
+
     res.status(200).json({ success: true, data: product });
   } catch (error) {
     console.log("Error in GetProductById controller", error);

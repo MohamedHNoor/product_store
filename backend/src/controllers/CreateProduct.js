@@ -1,15 +1,15 @@
 import Product from "../models/product.model.js";
 
 async function CreateProduct(req, res) {
-  const { name, price, image } = req.body;
+  const product = req.body;
 
-  if (!name || !price || !image) {
+  if (!product.name || !product.price || !product.image) {
     return res
       .status(400)
       .json({ success: false, message: "Please provide all fields" });
   }
 
-  const newProduct = new Product({ name, price, image });
+  const newProduct = new Product(product);
 
   try {
     await newProduct.save();

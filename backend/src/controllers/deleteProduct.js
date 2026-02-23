@@ -1,14 +1,17 @@
+import mongoose from "mongoose";
 import Product from "../models/product.model.js";
 
 async function deleteProduct(req, res) {
-  try {
-    const deletedProduct = await Product.findByIdAndDelete(req.params.id);
+  const { id } = req.params;
 
-    if (!deletedProduct) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Product not found" });
-    }
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res
+      .status(404)
+      .json({ status: false, message: "Invalid product Id" });
+  }
+
+  try {
+    await Product.findByIdAndDelete(id);
 
     res
       .status(200)

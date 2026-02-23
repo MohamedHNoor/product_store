@@ -1,10 +1,19 @@
 import Product from "../models/product.model.js";
+import mongoose from "mongoose";
 
 async function updateProduct(req, res) {
+  const { id } = req.params;
+  const { name, price, image } = req.body;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res
+      .status(404)
+      .json({ status: false, message: "Invalid product Id" });
+  }
+
   try {
-    const { name, price, image } = req.body;
     const updateProduct = await Product.findByIdAndUpdate(
-      req.params.id,
+      id,
       {
         name,
         price,
@@ -14,12 +23,6 @@ async function updateProduct(req, res) {
         returnDocument: "after",
       },
     );
-
-    if (!updateProduct) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Product not found" });
-    }
 
     res.status(200).json({ success: true, data: updateProduct });
   } catch (error) {
