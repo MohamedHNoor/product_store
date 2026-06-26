@@ -88,7 +88,7 @@ function CreatePage() {
 
   return (
     <Box
-      minH="calc(100vh - 64px)"
+      minH="calc(100vh - 80px)"
       bg={pageBg}
       position="relative"
       overflow="hidden"
@@ -103,14 +103,19 @@ function CreatePage() {
         pointerEvents="none"
       />
 
-      <Container maxW="6xl" py={{ base: 10, md: 14 }} position="relative">
-        <Stack spacing={8}>
+      <Container
+        maxW="6xl"
+        py={{ base: 8, md: 14 }}
+        px={{ base: 3, sm: 4 }}
+        position="relative"
+      >
+        <Stack spacing={{ base: 6, md: 8 }}>
           <Flex
             direction={{ base: "column", lg: "row" }}
             gap={6}
             justify="space-between"
           >
-            <Box maxW="2xl">
+            <Box maxW="2xl" textAlign={{ base: "center", lg: "left" }}>
               <Badge
                 colorScheme="blue"
                 rounded="full"
@@ -122,10 +127,19 @@ function CreatePage() {
               >
                 New product
               </Badge>
-              <Heading size="2xl" lineHeight="1.05" mb={4}>
+              <Heading
+                size={{ base: "xl", sm: "2xl" }}
+                lineHeight="1.05"
+                mb={4}
+              >
                 Add a product with a clearer, faster workflow.
               </Heading>
-              <Text fontSize="lg" color={subtleText} maxW="xl">
+              <Text
+                fontSize={{ base: "md", md: "lg" }}
+                color={subtleText}
+                maxW="xl"
+                mx={{ base: "auto", lg: 0 }}
+              >
                 Create a product, preview it instantly, and send it straight to
                 the catalog.
               </Text>
@@ -136,21 +150,25 @@ function CreatePage() {
               borderWidth="1px"
               borderColor={borderColor}
               rounded="2xl"
-              p={5}
+              p={{ base: 4, sm: 5 }}
               minW={{ base: "full", lg: "320px" }}
               shadow="sm"
             >
               <Text fontSize="sm" color={subtleText} mb={2}>
                 Live summary
               </Text>
-              <Heading size="md" mb={3} noOfLines={1}>
+              <Heading size={{ base: "sm", md: "md" }} mb={3} noOfLines={1}>
                 {newProduct.name || "Product name preview"}
               </Heading>
               <HStack justify="space-between" align="start">
-                <Text color={subtleText} fontSize="sm">
+                <Text color={subtleText} fontSize={{ base: "xs", md: "sm" }}>
                   Price
                 </Text>
-                <Text fontSize="2xl" fontWeight="bold" color="blue.500">
+                <Text
+                  fontSize={{ base: "lg", md: "2xl" }}
+                  fontWeight="bold"
+                  color="blue.500"
+                >
                   {priceLabel}
                 </Text>
               </HStack>
@@ -171,7 +189,7 @@ function CreatePage() {
 
           <SimpleGrid
             columns={{ base: 1, lg: 2 }}
-            spacing={6}
+            spacing={{ base: 4, md: 6 }}
             alignItems="start"
           >
             <Box
@@ -182,14 +200,17 @@ function CreatePage() {
               borderColor={borderColor}
               rounded="3xl"
               shadow="md"
-              p={{ base: 6, md: 8 }}
+              p={{ base: 5, sm: 6, md: 8 }}
             >
-              <VStack spacing={5} align="stretch">
+              <VStack spacing={{ base: 4, md: 5 }} align="stretch">
                 <FormControl isRequired>
-                  <FormLabel>Product name</FormLabel>
+                  <FormLabel fontSize={{ base: "sm", md: "md" }}>
+                    Product name
+                  </FormLabel>
                   <Input
                     placeholder="Vintage denim jacket"
                     name="name"
+                    size={{ base: "md", md: "lg" }}
                     value={newProduct.name}
                     onChange={(e) =>
                       setNewProduct({ ...newProduct, name: e.target.value })
@@ -198,11 +219,14 @@ function CreatePage() {
                 </FormControl>
 
                 <FormControl isRequired>
-                  <FormLabel>Price</FormLabel>
+                  <FormLabel fontSize={{ base: "sm", md: "md" }}>
+                    Price
+                  </FormLabel>
                   <Input
                     placeholder="49.99"
                     type="number"
                     name="price"
+                    size={{ base: "md", md: "lg" }}
                     step="0.01"
                     min="0"
                     value={newProduct.price}
@@ -216,11 +240,14 @@ function CreatePage() {
                 </FormControl>
 
                 <FormControl isRequired>
-                  <FormLabel>Image URL</FormLabel>
+                  <FormLabel fontSize={{ base: "sm", md: "md" }}>
+                    Image URL
+                  </FormLabel>
                   <Input
                     placeholder="https://example.com/product.jpg"
                     type="url"
                     name="image"
+                    size={{ base: "md", md: "lg" }}
                     value={newProduct.image}
                     onChange={(e) =>
                       setNewProduct({ ...newProduct, image: e.target.value })
@@ -234,9 +261,10 @@ function CreatePage() {
                 <Button
                   colorScheme="blue"
                   type="submit"
-                  size="lg"
+                  size={{ base: "md", md: "lg" }}
                   isLoading={isSubmitting}
                   loadingText="Saving product"
+                  w="full"
                 >
                   Add product
                 </Button>
@@ -249,12 +277,17 @@ function CreatePage() {
               borderColor={borderColor}
               rounded="3xl"
               shadow="md"
-              p={{ base: 6, md: 8 }}
+              p={{ base: 5, sm: 6, md: 8 }}
             >
-              <Heading size="md" mb={4}>
+              <Heading size={{ base: "sm", md: "md" }} mb={4}>
                 Before you save
               </Heading>
-              <VStack align="stretch" spacing={4} color={subtleText}>
+              <VStack
+                align="stretch"
+                spacing={{ base: 3, md: 4 }}
+                color={subtleText}
+                fontSize={{ base: "sm", md: "md" }}
+              >
                 <Text>
                   Keep the name short and readable. It will be shown on the home
                   page cards.

@@ -18,7 +18,7 @@ import {
   useColorModeValue,
   useToast,
 } from "@chakra-ui/react";
-import { DeleteIcon, RepeatIcon } from "@chakra-ui/icons";
+import { DeleteIcon } from "@chakra-ui/icons";
 import { useProductStore } from "../store/productStore";
 
 function HomePage() {
@@ -27,29 +27,11 @@ function HomePage() {
   const deleteProduct = useProductStore((state) => state.deleteProduct);
   const toast = useToast();
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
 
   const cardBg = useColorModeValue("white", "gray.800");
   const pageBg = useColorModeValue("gray.50", "gray.900");
   const subtleText = useColorModeValue("gray.600", "gray.300");
   const borderColor = useColorModeValue("blackAlpha.100", "whiteAlpha.100");
-
-  const loadProducts = async () => {
-    setRefreshing(true);
-    const { success, message } = await fetchProducts();
-
-    if (!success) {
-      toast({
-        title: "Unable to load products",
-        description: message,
-        status: "error",
-        isClosable: true,
-      });
-    }
-
-    setLoading(false);
-    setRefreshing(false);
-  };
 
   useEffect(() => {
     let isMounted = true;
@@ -59,7 +41,6 @@ function HomePage() {
         return;
       }
 
-      setRefreshing(true);
       const { success, message } = await fetchProducts();
 
       if (isMounted && !success) {
@@ -73,7 +54,6 @@ function HomePage() {
 
       if (isMounted) {
         setLoading(false);
-        setRefreshing(false);
       }
     };
 
@@ -97,7 +77,7 @@ function HomePage() {
 
   return (
     <Box
-      minH="calc(100vh - 64px)"
+      minH="calc(100vh - 80px)"
       bg={pageBg}
       position="relative"
       overflow="hidden"
@@ -112,15 +92,20 @@ function HomePage() {
         pointerEvents="none"
       />
 
-      <Container maxW="6xl" py={{ base: 10, md: 14 }} position="relative">
-        <Stack spacing={8}>
+      <Container
+        maxW="6xl"
+        py={{ base: 8, md: 14 }}
+        px={{ base: 3, sm: 4 }}
+        position="relative"
+      >
+        <Stack spacing={{ base: 6, md: 8 }}>
           <Flex
             direction={{ base: "column", lg: "row" }}
             align={{ base: "stretch", lg: "center" }}
             justify="space-between"
-            gap={6}
+            gap={{ base: 4, md: 6 }}
           >
-            <Box maxW="2xl">
+            <Box maxW="2xl" textAlign={{ base: "center", lg: "left" }}>
               <Badge
                 colorScheme="blue"
                 rounded="full"
@@ -132,37 +117,30 @@ function HomePage() {
               >
                 Product inventory
               </Badge>
-              <Heading size="2xl" lineHeight="1.05" mb={4}>
+              <Heading
+                size={{ base: "xl", sm: "2xl" }}
+                lineHeight="1.05"
+                mb={4}
+              >
                 A clean storefront for managing every product in your catalog.
               </Heading>
-              <Text fontSize="lg" color={subtleText} maxW="xl">
-                Browse, add, and remove products from a focused dashboard that
-                keeps your catalog easy to manage.
+              <Text
+                fontSize={{ base: "md", md: "lg" }}
+                color={subtleText}
+                maxW="xl"
+                mx={{ base: "auto", lg: 0 }}
+              >
+                Browse and remove products from a focused dashboard that keeps
+                your catalog easy to manage.
               </Text>
             </Box>
-
-            <HStack
-              spacing={3}
-              flexWrap="wrap"
-              justify={{ base: "flex-start", lg: "flex-end" }}
-            >
-              <Button as={Link} to="/create" colorScheme="blue" size="lg">
-                Add product
-              </Button>
-              <Button
-                onClick={loadProducts}
-                leftIcon={<RepeatIcon />}
-                variant="outline"
-                size="lg"
-                isLoading={refreshing}
-              >
-                Refresh
-              </Button>
-            </HStack>
           </Flex>
 
           {loading ? (
-            <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={6}>
+            <SimpleGrid
+              columns={{ base: 1, md: 2, xl: 3 }}
+              spacing={{ base: 4, md: 6 }}
+            >
               {Array.from({ length: 6 }).map((_, index) => (
                 <Box
                   key={index}
@@ -194,23 +172,38 @@ function HomePage() {
               borderWidth="1px"
               borderColor={borderColor}
               rounded="3xl"
-              p={{ base: 8, md: 12 }}
+              p={{ base: 6, sm: 8, md: 12 }}
               textAlign="center"
               shadow="md"
             >
-              <Heading size="lg" mb={3}>
+              <Heading size={{ base: "md", md: "lg" }} mb={3}>
                 No products yet
               </Heading>
-              <Text color={subtleText} maxW="lg" mx="auto" mb={6}>
+              <Text
+                color={subtleText}
+                maxW="lg"
+                mx="auto"
+                mb={6}
+                fontSize={{ base: "sm", md: "md" }}
+              >
                 The backend is ready, but the catalog is empty. Add the first
                 product to start populating this dashboard.
               </Text>
-              <Button as={Link} to="/create" colorScheme="blue">
+              <Button
+                as={Link}
+                to="/create"
+                colorScheme="blue"
+                size={{ base: "sm", md: "md" }}
+                w={{ base: "full", sm: "auto" }}
+              >
                 Create the first product
               </Button>
             </Box>
           ) : (
-            <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={6}>
+            <SimpleGrid
+              columns={{ base: 1, md: 2, xl: 3 }}
+              spacing={{ base: 4, md: 6 }}
+            >
               {products.map((product) => (
                 <Box
                   key={product._id}
@@ -253,30 +246,43 @@ function HomePage() {
                     </Badge>
                   </Box>
 
-                  <Box p={5}>
+                  <Box p={{ base: 4, sm: 5 }}>
                     <Flex align="start" justify="space-between" gap={4} mb={3}>
                       <Box>
-                        <Heading size="md" mb={1} noOfLines={1}>
+                        <Heading
+                          size={{ base: "sm", md: "md" }}
+                          mb={1}
+                          noOfLines={1}
+                        >
                           <Link to={`/products/${product._id}`}>
                             {product.name}
                           </Link>
                         </Heading>
                       </Box>
-                      <Text fontSize="2xl" fontWeight="bold" color="blue.500">
+                      <Text
+                        fontSize={{ base: "lg", md: "2xl" }}
+                        fontWeight="bold"
+                        color="blue.500"
+                      >
                         ${Number(product.price).toFixed(2)}
                       </Text>
                     </Flex>
 
-                    <Text color={subtleText} fontSize="sm" noOfLines={2} mb={5}>
+                    <Text
+                      color={subtleText}
+                      fontSize={{ base: "xs", md: "sm" }}
+                      noOfLines={2}
+                      mb={5}
+                    >
                       Delete this product if you want to remove it from the
                       catalog.
                     </Text>
 
-                    <HStack justify="space-between">
+                    <HStack justify="space-between" spacing={2}>
                       <Button
                         as={Link}
                         to={`/products/${product._id}`}
-                        size="sm"
+                        size={{ base: "xs", md: "sm" }}
                         variant="ghost"
                       >
                         View details
